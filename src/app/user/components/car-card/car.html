@@ -1,0 +1,16 @@
+<div class="card" style="width: 18rem;">
+  <img [src]="car.image.startsWith('data:') ? car.image : '/' + car.image" class="card-img-top" [alt]="car.name">
+  <div class="card-body">
+    <h5 class="card-title">{{ car.name }}</h5>
+    <p class="card-text">{{ car.description }}</p>
+    <p class="card-text"><strong>${{ car.price }}/day</strong></p>
+    <div class="d-flex gap-2">
+      <button class="btn btn-outline-primary btn-sm" (click)="onViewDetails()">
+        View Details
+      </button>
+      <button class="btn btn-primary btn-sm" (click)="onBookNow()">
+        Book Now
+      </button>
+    </div>
+  </div>
+</div>

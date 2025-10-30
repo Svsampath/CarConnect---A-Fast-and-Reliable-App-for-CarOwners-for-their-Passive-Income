@@ -1,0 +1,96 @@
+/* Navbar Background Gradient */
+.navbar {
+  background: linear-gradient(90deg, #1d2b64, #f8cdda);
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+}
+
+/* Brand Styling */
+.navbar-brand {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: #fff;
+  text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+}
+
+.navbar-brand:hover {
+  color: #ffdd59;
+  text-decoration: none;
+}
+
+/* Nav Links Styling */
+.nav-link {
+  color: #fff;
+  font-weight: 500;
+  transition: color 0.3s, background 0.3s;
+  margin-right: 0.5rem;
+}
+
+.nav-link:hover, .nav-link.active {
+  color: #ffdd59;
+  background: rgba(255,255,255,0.1);
+  border-radius: 5px;
+  padding: 5px 10px;
+}
+
+/* Dropdown Styling */
+.dropdown-menu {
+  background: #1d2b64;
+  border: none;
+  border-radius: 8px;
+}
+
+.dropdown-item {
+  color: #fff;
+  transition: background 0.3s;
+}
+
+.dropdown-item:hover {
+  background: #ffdd59;
+  color: #1d2b64;
+  border-radius: 5px;
+}
+
+/* Buttons Styling */
+.btn-outline-light {
+  border: 1px solid #fff;
+  color: #fff;
+  font-weight: 500;
+  transition: all 0.3s;
+}
+
+.btn-outline-light:hover {
+  background: #ffdd59;
+  border-color: #ffdd59;
+  color: #1d2b64;
+}
+
+.btn-light {
+  background: #ffdd59;
+  color: #1d2b64;
+  font-weight: 500;
+  transition: all 0.3s;
+}
+
+.btn-light:hover {
+  background: #ffc107;
+  color: #1d2b64;
+}
+
+/* Welcome Text Styling */
+.welcome-text {
+  font-weight: 500;
+  font-size: 0.95rem;
+}
+
+/* Mobile Toggler Icon */
+.navbar-toggler {
+  border: 1px solid rgba(255, 255, 255, 0.5);
+}
+
+.navbar-toggler-icon {
+  background-image: url("data:image/svg+xml;charset=utf8,%3Csvg viewBox='0 0 30 30' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath stroke='rgba%28255, 255, 255, 0.7%29' stroke-width='2'stroke-linecap='round' stroke-miterlimit='10' d='M4 7h22M4 15h22M4 23h22'/%3E%3C/svg%3E");
+}
+
+.navbar-toggler:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+}

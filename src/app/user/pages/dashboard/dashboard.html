@@ -1,0 +1,22 @@
+<div class="user-dashboard container mt-5">
+  <h2 class="mb-4 text-center">Available Cars</h2>
+  <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4 justify-content-center">
+    <div class="col" *ngFor="let car of cars">
+      <div class="card car-card h-100 shadow-sm">
+        <img [src]="car.image.startsWith('data:') ? car.image : '/' + car.image" [alt]="car.name + ' ' + car.model" class="card-img-top" [ngStyle]="{'height': '300px', 'object-fit': 'cover'}" />
+        <div class="card-body d-flex flex-column">
+          <h5 class="card-title">{{ car.name }} - {{ car.model }}</h5>
+          <p class="card-text">Price per day: <strong>${{ car.price }}</strong></p>
+          <p class="card-text" [ngClass]="{'text-success': car.availability, 'text-danger': !car.availability}">
+            {{ car.availability ? 'Available' : 'Not Available' }}
+          </p>
+          <div class="mt-auto d-flex justify-content-between align-items-center">
+            <button class="btn btn-primary btn-sm"><i class="fas fa-info-circle" (click)="navtoDetails(car)"></i> Details</button>
+            <button class="btn btn-success btn-sm" [disabled]="!car.availability" (click)="navtoBooking(car)" ><i class="fas fa-book"></i> Book Now</button>
+            <button class="btn btn-outline-warning btn-sm favorite-btn" (click)="favorites(car)"><i class="fas fa-heart"></i></button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

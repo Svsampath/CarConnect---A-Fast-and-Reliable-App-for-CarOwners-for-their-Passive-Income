@@ -1,0 +1,213 @@
+<div class="container mt-4">
+  <!-- Header -->
+  <div class="row mb-4">
+    <div class="col-12">
+      <h2>My Bookings</h2>
+      <p class="text-muted">Manage your car rental bookings</p>
+    </div>
+  </div>
+  
+  <div class="row mb-4" *ngIf="!showBookingForm">
+    <div class="col-12">
+      <h4>Available Cars</h4>
+      <div class="row">
+        <div class="col-md-4 mb-3" *ngFor="let car of availableCars">
+          <div class="card">
+            <img [src]="car.image.startsWith('data:') ? car.image : '/' + car.image" class="card-img-top" [alt]="car.name" style="height: 200px; object-fit: cover;">
+            <div class="card-body">
+              <h5 class="card-title">{{ car.name }}</h5>
+              <p class="card-text">{{ car.model }}</p>
+              <p class="card-text"><strong>${{ car.price }}/day</strong></p>
+              <button class="btn btn-primary" (click)="startBooking(car)">
+                Book This Car
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Booking Form -->
+  <div class="row" *ngIf="showBookingForm && selectedCar">
+    <div class="col-md-8 mx-auto">
+      <div class="card">
+        <div class="card-header">
+          <h4>Book {{ selectedCar.name }}</h4>
+          <button class="btn btn-outline-secondary btn-sm" (click)="showBookingForm = false">
+            ← Back to Cars
+          </button>
+        </div>
+        <div class="card-body">
+          <form (ngSubmit)="onSubmitBooking()" #form="ngForm">
+            <div class="row">
+              <div class="col-md-6">
+                <div class="mb-3">
+                  <label for="startDate" class="form-label">Start Date</label>
+                  <input type="date" class="form-control" id="startDate" name="startDate" 
+                         [(ngModel)]="bookingForm.startDate" required>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="mb-3">
+                  <label for="endDate" class="form-label">End Date</label>
+                  <input type="date" class="form-control" id="endDate" name="endDate" 
+                         [(ngModel)]="bookingForm.endDate" required>
+                </div>
+              </div>
+            </div>
+
+            <div class="row">
+              <div class="col-md-6">
+                <div class="mb-3">
+                  <label for="pickupLocation" class="form-label">Pickup Location</label>
+                  <input type="text" class="form-control" id="pickupLocation" name="pickupLocation" 
+                         [(ngModel)]="bookingForm.pickupLocation" placeholder="Enter pickup location" required>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="mb-3">
+                  <label for="dropoffLocation" class="form-label">Drop-off Location</label>
+                  <input type="text" class="form-control" id="dropoffLocation" name="dropoffLocation" 
+                         [(ngModel)]="bookingForm.dropoffLocation" placeholder="Enter drop-off location" required>
+                </div>
+              </div>
+            </div>
+
+            <!-- Payment Method -->
+            <div class="mb-3">
+              <label class="form-label">Payment Method</label>
+              <div class="row">
+                <div class="col-md-3">
+                  <div class="form-check">
+                    <input class="form-check-input" type="radio" name="paymentMethod" id="cash" 
+                           value="cash" [(ngModel)]="bookingForm.paymentMethod">
+                    <label class="form-check-label" for="cash">
+                      💵 Cash
+                    </label>
+                  </div>
+                </div>
+                <div class="col-md-3">
+                  <div class="form-check">
+                    <input class="form-check-input" type="radio" name="paymentMethod" id="gpay" 
+                           value="gpay" [(ngModel)]="bookingForm.paymentMethod">
+                    <label class="form-check-label" for="gpay">
+                      📱 GPay
+                    </label>
+                  </div>
+                </div>
+                <div class="col-md-3">
+                  <div class="form-check">
+                    <input class="form-check-input" type="radio" name="paymentMethod" id="card" 
+                           value="card" [(ngModel)]="bookingForm.paymentMethod">
+                    <label class="form-check-label" for="card">
+                      💳 Card
+                    </label>
+                  </div>
+                </div>
+                <div class="col-md-3">
+                  <div class="form-check">
+                    <input class="form-check-input" type="radio" name="paymentMethod" id="upi" 
+                           value="upi" [(ngModel)]="bookingForm.paymentMethod">
+                    <label class="form-check-label" for="upi">
+                      📲 UPI
+                    </label>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Booking Summary -->
+            <div class="card bg-light mb-3" *ngIf="bookingForm.startDate && bookingForm.endDate">
+              <div class="card-body">
+                <h6>Booking Summary</h6>
+                <div class="row">
+                  <div class="col-md-6">
+                    <p><strong>Car:</strong> {{ selectedCar.name }} ({{ selectedCar.model }})</p>
+                    <p><strong>Duration:</strong> {{ calculateTotal() / selectedCar.price }} days</p>
+                  </div>
+                  <div class="col-md-6">
+                    <p><strong>Rate:</strong> ${{ selectedCar.price }}/day</p>
+                    <p><strong>Total Amount:</strong> ${{ calculateTotal() }}</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+              <button type="button" class="btn btn-outline-secondary" (click)="showBookingForm = false">
+                Cancel
+              </button>
+              <button type="submit" class="btn btn-primary" [disabled]="!form.valid">
+                Confirm Booking
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- User Bookings -->
+  <div class="row" *ngIf="!showBookingForm">
+    <div class="col-12">
+      <h4>Your Bookings</h4>
+      <div class="table-responsive" *ngIf="userBookings.length > 0; else noBookings">
+        <table class="table table-striped">
+          <thead>
+            <tr>
+              <th>Car</th>
+              <th>Duration</th>
+              <th>Pickup Location</th>
+              <th>Total Amount</th>
+              <th>Payment Method</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let booking of userBookings">
+              <td>
+                <div class="d-flex align-items-center">
+                  <img [src]="booking.carImage.startsWith('data:') ? booking.carImage : '/' + booking.carImage" class="me-2" style="width: 40px; height: 30px; object-fit: cover;">
+                  <div>
+                    <strong>{{ booking.carName }}</strong><br>
+                    <small class="text-muted">{{ booking.carModel }}</small>
+                  </div>
+                </div>
+              </td>
+              <td>{{ booking.totalDays }} days</td>
+              <td>{{ booking.pickupLocation }}</td>
+              <td>${{ booking.totalAmount }}</td>
+              <td>
+                <span class="badge bg-info">{{ booking.paymentMethod | uppercase }}</span>
+              </td>
+              <td>
+                <span class="badge" 
+                      [ngClass]="{
+                        'bg-warning': booking.status === 'pending',
+                        'bg-success': booking.status === 'approved',
+                        'bg-danger': booking.status === 'cancelled'
+                      }">
+                  {{ booking.status | titlecase }}
+                </span>
+              </td>
+              <td>
+                <button class="btn btn-sm btn-outline-danger" 
+                        (click)="cancelBooking(booking.id)"
+                        *ngIf="booking.status === 'pending'">
+                  Cancel
+                </button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <ng-template #noBookings>
+        <div class="text-center py-5">
+          <p class="text-muted">No bookings found. Start by booking a car!</p>
+        </div>
+      </ng-template>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,21 @@
+.register-container {
+  max-width: 400px;
+  margin: 50px auto;
+  padding: 25px;
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+  background-color: #fff;
+}
+
+h2 {
+  color: #1d2b64;
+}
+
+.btn-primary {
+  background: linear-gradient(90deg, #1d2b64, #f8cdda);
+  border: none;
+}
+
+.btn-primary:hover {
+  background: linear-gradient(90deg, #f8cdda, #1d2b64);
+}

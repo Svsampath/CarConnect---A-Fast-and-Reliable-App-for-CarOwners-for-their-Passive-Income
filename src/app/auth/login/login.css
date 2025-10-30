@@ -1,0 +1,41 @@
+.login-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background: linear-gradient(to right, #6a11cb, #2575fc);
+  padding: 2rem;
+}
+
+.login-card {
+  width: 100%;
+  max-width: 400px;
+  border-radius: 1rem;
+  box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+}
+
+.login-card .p-card-header {
+  font-size: 1.5rem;
+  font-weight: 600;
+  text-align: center;
+  color: #333;
+}
+
+.p-field label {
+  font-weight: 500;
+  color: #333;
+}
+
+.p-field input {
+  width: 100%;
+  padding: 0.75rem;
+}
+
+.text-center a {
+  color: #2575fc;
+  font-weight: 600;
+}
+
+.text-center a:hover {
+  text-decoration: underline;
+}

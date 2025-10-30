@@ -1,0 +1,250 @@
+<div class="container-fluid">
+  <!-- Dashboard Header -->
+  <div class="row mb-4">
+    <div class="col-12">
+      <h2>Admin Dashboard</h2>
+      <p class="text-muted">Manage your car rental business</p>
+    </div>
+  </div>
+
+  <!-- Statistics Cards -->
+  <div class="row mb-4">
+    <div class="col-md-3 mb-3">
+      <div class="card bg-primary text-white">
+        <div class="card-body">
+          <div class="d-flex justify-content-between">
+            <div>
+              <h4>{{ totalBookings }}</h4>
+              <p class="mb-0">Total Bookings</p>
+            </div>
+            <div class="align-self-center">
+              <i class="fas fa-book fa-2x"></i>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-3 mb-3">
+      <div class="card bg-success text-white">
+        <div class="card-body">
+          <div class="d-flex justify-content-between">
+            <div>
+              <h4>${{ totalEarnings }}</h4>
+              <p class="mb-0">Total Earnings</p>
+            </div>
+            <div class="align-self-center">
+              <i class="fas fa-dollar-sign fa-2x"></i>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-3 mb-3">
+      <div class="card bg-info text-white">
+        <div class="card-body">
+          <div class="d-flex justify-content-between">
+            <div>
+              <h4>{{ totalCars }}</h4>
+              <p class="mb-0">Available Cars</p>
+            </div>
+            <div class="align-self-center">
+              <i class="fas fa-car fa-2x"></i>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-3 mb-3">
+      <div class="card bg-warning text-white">
+        <div class="card-body">
+          <div class="d-flex justify-content-between">
+            <div>
+              <h4>{{ pendingBookings }}</h4>
+              <p class="mb-0">Pending Bookings</p>
+            </div>
+            <div class="align-self-center">
+              <i class="fas fa-clock fa-2x"></i>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Quick Actions -->
+  <div class="row mb-4">
+    <div class="col-12">
+      <div class="card">
+        <div class="card-header">
+          <h5>Quick Actions</h5>
+        </div>
+        <div class="card-body">
+          <div class="row">
+            <div class="col-md-3 mb-2">
+              <button class="btn btn-primary w-100" routerLink="/admin/cars">
+                <i class="fas fa-plus me-2"></i>Add New Car
+              </button>
+            </div>
+            <div class="col-md-3 mb-2">
+              <button class="btn btn-info w-100" routerLink="/admin/bookings">
+                <i class="fas fa-list me-2"></i>View All Bookings
+              </button>
+            </div>
+            <div class="col-md-3 mb-2">
+              <button class="btn btn-success w-100" (click)="loadDashboardData()">
+                <i class="fas fa-refresh me-2"></i>Refresh Data
+              </button>
+            </div>
+            <div class="col-md-3 mb-2">
+              <button class="btn btn-warning w-100" (click)="showAnalytics()">
+                <i class="fas fa-chart-bar me-2"></i>View Analytics
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Recent Bookings -->
+  <div class="row">
+    <div class="col-12">
+      <div class="card">
+        <div class="card-header">
+          <h5>Recent Bookings</h5>
+        </div>
+        <div class="card-body">
+          <div class="table-responsive" *ngIf="recentBookings.length > 0; else noBookings">
+            <table class="table table-striped">
+              <thead>
+                <tr>
+                  <th>Car</th>
+                  <th>Customer</th>
+                  <th>Duration</th>
+                  <th>Amount</th>
+                  <th>Payment</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr *ngFor="let booking of recentBookings">
+                  <td>
+                    <div class="d-flex align-items-center">
+                      <img [src]="'/' + booking.carImage" class="me-2" style="width: 40px; height: 30px; object-fit: cover;">
+                      <div>
+                        <strong>{{ booking.carName }}</strong><br>
+                        <small class="text-muted">{{ booking.carModel }}</small>
+                      </div>
+                    </div>
+                  </td>
+                  <td>User #{{ booking.userId }}</td>
+                  <td>{{ booking.totalDays }} days</td>
+                  <td>${{ booking.totalAmount }}</td>
+                  <td>
+                    <span class="badge bg-info">{{ booking.paymentMethod | uppercase }}</span>
+                  </td>
+                  <td>
+                    <span class="badge" 
+                          [ngClass]="{
+                            'bg-warning': booking.status === 'pending',
+                            'bg-success': booking.status === 'approved',
+                            'bg-danger': booking.status === 'cancelled'
+                          }">
+                      {{ booking.status | titlecase }}
+                    </span>
+                  </td>
+                  <td>
+                    <div class="btn-group btn-group-sm" *ngIf="booking.status === 'pending'">
+                      <button class="btn btn-success" (click)="approveBooking(booking.id)">
+                        <i class="fas fa-check"></i> Approve
+                      </button>
+                      <button class="btn btn-danger" (click)="rejectBooking(booking.id)">
+                        <i class="fas fa-times"></i> Reject
+                      </button>
+                    </div>
+                    <span *ngIf="booking.status !== 'pending'" class="text-muted">
+                      {{ booking.status | titlecase }}
+                    </span>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <ng-template #noBookings>
+            <div class="text-center py-4">
+              <p class="text-muted">No bookings found</p>
+            </div>
+          </ng-template>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Analytics Modal -->
+  <div class="modal fade" [class.show]="showAnalyticsModal" [style.display]="showAnalyticsModal ? 'block' : 'none'" tabindex="-1" *ngIf="showAnalyticsModal">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">
+            <i class="fas fa-chart-pie me-2"></i>Booking Analytics
+          </h5>
+          <button type="button" class="btn-close" (click)="closeAnalytics()" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <div class="row">
+            <div class="col-12">
+              <div class="card">
+                <div class="card-body">
+                  <div class="row mb-3">
+                    <div class="col-md-3">
+                      <div class="text-center">
+                        <h4 class="text-primary">{{ totalBookings }}</h4>
+                        <p class="text-muted mb-0">Total Bookings</p>
+                      </div>
+                    </div>
+                    <div class="col-md-3">
+                      <div class="text-center">
+                        <h4 class="text-success">{{ pendingBookings }}</h4>
+                        <p class="text-muted mb-0">Pending</p>
+                      </div>
+                    </div>
+                    <div class="col-md-3">
+                      <div class="text-center">
+                        <h4 class="text-info">{{ totalBookings - pendingBookings }}</h4>
+                        <p class="text-muted mb-0">Processed</p>
+                      </div>
+                    </div>
+                    <div class="col-md-3">
+                      <div class="text-center">
+                        <h4 class="text-warning">${{ totalEarnings }}</h4>
+                        <p class="text-muted mb-0">Total Earnings</p>
+                      </div>
+                    </div>
+                  </div>
+                  
+                  <div class="chart-container" style="position: relative; height: 400px;">
+                    <canvas baseChart
+                            [data]="pieChartData"
+                            [type]="pieChartType"
+                            [options]="pieChartOptions">
+                    </canvas>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" (click)="closeAnalytics()">Close</button>
+          <button type="button" class="btn btn-primary" (click)="loadAnalyticsData()">
+            <i class="fas fa-refresh me-2"></i>Refresh Data
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Backdrop -->
+  <div class="modal-backdrop fade show" *ngIf="showAnalyticsModal" (click)="closeAnalytics()"></div>
+</div>

@@ -1,0 +1,37 @@
+/* Footer Gradient Background */
+.footer {
+  background: linear-gradient(90deg, #1d2b64, #f8cdda);
+  box-shadow: 0 -4px 6px rgba(0,0,0,0.3);
+  position: relative;
+  bottom: 0;
+  width: 100%;
+}
+
+/* Footer Text */
+.footer h5 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+
+.footer p {
+  font-size: 0.95rem;
+  margin-bottom: 0;
+}
+
+/* Social Icons */
+.social-icon {
+  color: #fff;
+  font-size: 1.2rem;
+  transition: all 0.3s;
+}
+
+.social-icon:hover {
+  color: #ffdd59;
+  transform: scale(1.2);
+}
+
+/* Small Shadow for Footer Text */
+.footer p {
+  text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+}

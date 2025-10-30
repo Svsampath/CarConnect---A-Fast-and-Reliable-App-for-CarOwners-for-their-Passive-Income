@@ -1,0 +1,146 @@
+<div class="container-fluid">
+  <!-- Header -->
+  <div class="row mb-4">
+    <div class="col-12">
+      <div class="d-flex justify-content-between align-items-center">
+        <div>
+          <h2>Car Management</h2>
+          <p class="text-muted">Manage your fleet of rental cars</p>
+        </div>
+        <button class="btn btn-primary" (click)="showAddCarForm()" *ngIf="!showAddForm">
+          <i class="fas fa-plus me-2"></i>Add New Car
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add/Edit Car Form -->
+  <div class="row mb-4" *ngIf="showAddForm">
+    <div class="col-md-8 mx-auto">
+      <div class="card">
+        <div class="card-header">
+          <h5>{{ editingCar ? 'Edit Car' : 'Add New Car' }}</h5>
+        </div>
+        <div class="card-body">
+          <form (ngSubmit)="onSubmit()" #form="ngForm">
+            <div class="row">
+              <div class="col-md-6">
+                <div class="mb-3">
+                  <label for="name" class="form-label">Car Name</label>
+                  <input type="text" class="form-control" id="name" name="name" 
+                         [(ngModel)]="carForm.name" required>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="mb-3">
+                  <label for="model" class="form-label">Model</label>
+                  <input type="text" class="form-control" id="model" name="model" 
+                         [(ngModel)]="carForm.model" required>
+                </div>
+              </div>
+            </div>
+
+            <div class="row">
+              <div class="col-md-6">
+                <div class="mb-3">
+                  <label for="price" class="form-label">Price per Day ($)</label>
+                  <input type="number" class="form-control" id="price" name="price" 
+                         [(ngModel)]="carForm.price" required min="1">
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="mb-3">
+                  <label for="image" class="form-label">Image</label>
+                  <input type="file" class="form-control" id="image" name="imageFile" accept="image/*"
+                         (change)="onImageSelected($event)" [required]="!editingCar && !imagePreview">
+                </div>
+                <div *ngIf="imagePreview" class="mb-2">
+                  <img [src]="imagePreview" alt="Preview" class="img-thumbnail" style="width: 120px; height: 90px; object-fit: cover;">
+                </div>
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <label for="description" class="form-label">Description</label>
+              <textarea class="form-control" id="description" name="description" 
+                        [(ngModel)]="carForm.description" rows="3" required></textarea>
+            </div>
+
+            <div class="mb-3">
+              <div class="form-check">
+                <input class="form-check-input" type="checkbox" id="availability" name="availability" 
+                       [(ngModel)]="carForm.availability">
+                <label class="form-check-label" for="availability">
+                  Available for booking
+                </label>
+              </div>
+            </div>
+
+            <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+              <button type="button" class="btn btn-outline-secondary" (click)="cancelForm()">
+                Cancel
+              </button>
+              <button type="submit" class="btn btn-primary" [disabled]="!form.valid">
+                {{ editingCar ? 'Update Car' : 'Add Car' }}
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cars List -->
+  <div class="row" *ngIf="!showAddForm">
+    <div class="col-12">
+      <div class="card">
+        <div class="card-body">
+          <div class="table-responsive">
+            <table class="table table-striped">
+              <thead>
+                <tr>
+                  <th>Image</th>
+                  <th>Name</th>
+                  <th>Model</th>
+                  <th>Price/Day</th>
+                  <th>Status</th>
+                  <th>Description</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr *ngFor="let car of cars">
+                  <td>
+                    <img [src]="car.image.startsWith('data:') ? car.image : '/' + car.image" class="img-thumbnail" 
+                         style="width: 60px; height: 45px; object-fit: cover;" 
+                         [alt]="car.name">
+                  </td>
+                  <td><strong>{{ car.name }}</strong></td>
+                  <td>{{ car.model }}</td>
+                  <td>${{ car.price }}</td>
+                  <td>
+                    <span class="badge" 
+                          [ngClass]="car.availability ? 'bg-success' : 'bg-danger'">
+                      {{ car.availability ? 'Available' : 'Unavailable' }}
+                    </span>
+                  </td>
+                  <td>{{ car.description }}</td>
+                  <td>
+                    <div class="btn-group btn-group-sm">
+                      <button class="btn btn-outline-primary" (click)="showEditCarForm(car)">
+                        <i class="fas fa-edit"></i> Edit
+                      </button>
+                      <button class="btn btn-outline-danger" (click)="deleteCar(car.id)">
+                        <i class="fas fa-trash"></i> Delete
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
